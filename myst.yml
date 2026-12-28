@@ -1,0 +1,29 @@
+version: 1
+project:
+  title: Artificial Intelligence for Electrical Machines
+  authors:
+  - name: Arbaaz Khan
+  bibliography:
+  - references.bib
+  numbering:
+    headings: true
+    figure: true
+    equation: true
+  toc:
+  - file: index.md
+  - title: Introduction to ML for Electromagnetic Design
+    children:
+    - file: C1_Introduction/01_electric_machine.ipynb
+    - file: C1_Introduction/02_computation_sim.ipynb
+    - file: C1_Introduction/03_research_framework.ipynb
+  exports:
+  - id: book-typst
+    format: typst
+    template: plain_typst_book
+    output: _build/typst/compem_book.typ
+    show_pagenumber: true
+  subtitle: Deep Learning, Reinforcement Learning and Design Optimization
+site:
+  template: book-theme
+  options:
+    folders: true
