@@ -91,3 +91,38 @@ The planned publication includes:
 **Arbaaz Khan, PhD**
 
 [GitHub](https://github.com/arbi11)
+
+## Datasets and trained models
+
+Reading the book and building from saved outputs require no downloads.
+From the repository root, preview the transfer before running the examples.
+
+```bash
+python3 scripts/download.py --query --chapter all
+python3 scripts/download.py --query --chapter 2 --list
+```
+
+Use `python` if that is the Python command on your system. The preview works
+offline. It counts shared files once in the total and skips verified local
+files. Transfer size includes compressed archives. Only the listed book
+files are installed.
+
+The current snapshots are private. Your Hugging Face account needs read
+access to `rb1189/compem-book-artifacts` and, for Chapter 2, also
+`rb1189/research_extender-artifacts`. Sign in locally with a read token.
+
+```bash
+uvx --from huggingface_hub hf auth login
+uv run scripts/download.py --chapter 2 --check
+uv run scripts/download.py --chapter 2 --download
+```
+
+Replace `2` with a chapter number or `all`. The check reads remote metadata
+only. The downloader verifies SHA-256 checksums and leaves different local
+files untouched. Run the same command again to skip verified files.
+
+Chapter 1 needs no external files. Chapter 2 uses prepared inputs under
+`C2_MagFieldPred/dataset/` and weights and training histories under
+`C2_MagFieldPred/models/`. Chapters 3–5 use the original `runs/` paths.
+The downloader supplies external files only. It does not install the
+chapter notebooks, run FEMM, or train models.

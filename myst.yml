@@ -16,6 +16,18 @@ project:
     - file: C1_Introduction/01_electric_machine.ipynb
     - file: C1_Introduction/02_computation_sim.ipynb
     - file: C1_Introduction/03_research_framework.ipynb
+  - title: Deep Learning for Magnetic Field Prediction
+    children:
+    - file: C2_MagFieldPred/01_intro.ipynb
+    - file: C2_MagFieldPred/02_modeling_fundamentals.ipynb
+    - file: C2_MagFieldPred/03_data_pipeline.ipynb
+    - file: C2_MagFieldPred/04a_ann_fundamentals.ipynb
+    - file: C2_MagFieldPred/04b_cnn_architecture.ipynb
+    - file: C2_MagFieldPred/04c_cnn_training.ipynb
+    - file: C2_MagFieldPred/05_uncertainty_quantification.ipynb
+    - file: C2_MagFieldPred/06a_pinn_theory_formulation.ipynb
+    - file: C2_MagFieldPred/06b_pinns_methodology.ipynb
+    - file: C2_MagFieldPred/07_conclusion.ipynb
   exports:
   - id: book-typst
     format: typst

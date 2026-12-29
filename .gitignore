@@ -72,3 +72,9 @@ _book/logs/
 *.tar.gz
 *.7z
 _build/
+
+# Local book downloads and notebook runs
+/.book-download-*/
+/C2_MagFieldPred/dataset/
+/C2_MagFieldPred/models/
+/runs/
