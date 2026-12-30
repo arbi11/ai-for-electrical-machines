@@ -348,6 +348,39 @@ class Pinned:
         return self.metrics[key]
 
 
+class _Chapter3Inputs(Pinned):
+    """Read Chapter 3 data and published metrics without a research run directory."""
+
+    def __init__(self, section):
+        self.section = section
+        self.path = ROOT / "C3_PerfMapPred"
+        self.run_id = f"Chapter 3 published inputs ({section})"
+        self.manifest, self.metrics = {}, {}
+        metrics = {"3.3": "data_and_analysis.json", "3.4": "networks.json"}.get(section)
+        if metrics:
+            self.metrics = json.loads((self.path / "metrics" / metrics).read_text(encoding="utf-8"))
+
+    def file(self, name):
+        # Use the same filenames, sizes and checksums as the downloader.
+        from scripts.download import CHAPTERS, matches, target
+
+        # The results use the same IPM designs as the data analysis.
+        if self.section == "3.6" and name == "designs.npz":
+            name = "ipm/designs.npz"
+        local = f"C3_PerfMapPred/dataset/{name}"
+        asset = next((a for a in CHAPTERS[3] if a.local == local), None)
+        if asset is None:
+            raise FileNotFoundError(f"Unknown Chapter 3 input: {name}")
+        path = target(asset)
+        if not path.is_file():
+            raise FileNotFoundError(
+                f"Missing {local}. From the book root run: uv run scripts/download.py --chapter 3 --download"
+            )
+        if not matches(path, asset.size, asset.sha256):
+            raise ValueError(f"{local} differs from the verified Chapter 3 data.")
+        return path
+
+
 def use(section, chapter=None, root=None):
     """The run pinned for a section (runs/<chapter>/<section>/current.json)."""
     d = _section_dir(section, chapter, root)
@@ -355,6 +388,8 @@ def use(section, chapter=None, root=None):
     if not cur.exists():
         if d in (RUNS / "C2/2.4", RUNS / "C2/2.6"):
             return Pinned(_C2_MODELS)
+        if d.parent == RUNS / "C3" and d.name in {"3.2", "3.3", "3.4", "3.5", "3.6"}:
+            return _Chapter3Inputs(d.name)
         raise FileNotFoundError(f"no run pinned for section {section} ({cur})")
     return Pinned(d / json.loads(cur.read_text())["run_id"])
 

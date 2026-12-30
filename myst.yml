@@ -28,6 +28,17 @@ project:
     - file: C2_MagFieldPred/06a_pinn_theory_formulation.ipynb
     - file: C2_MagFieldPred/06b_pinns_methodology.ipynb
     - file: C2_MagFieldPred/07_conclusion.ipynb
+  - title: Deep Learning for Performance Map Prediction
+    children:
+    - file: C3_PerfMapPred/01_introduction.ipynb
+    - file: C3_PerfMapPred/02a_motor_theory.ipynb
+    - file: C3_PerfMapPred/02b_data_generation.ipynb
+    - file: C3_PerfMapPred/02c_data_analysis.ipynb
+    - file: C3_PerfMapPred/03_architectures.ipynb
+    - file: C3_PerfMapPred/04_model_implementation.ipynb
+    - file: C3_PerfMapPred/05_transfer_learning.ipynb
+    - file: C3_PerfMapPred/07_results.ipynb
+    - file: C3_PerfMapPred/08_advanced_applications.ipynb
   exports:
   - id: book-typst
     format: typst

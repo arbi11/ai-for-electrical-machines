@@ -123,6 +123,12 @@ files untouched. Run the same command again to skip verified files.
 
 Chapter 1 needs no external files. Chapter 2 uses prepared inputs under
 `C2_MagFieldPred/dataset/` and weights and training histories under
-`C2_MagFieldPred/models/`. Chapters 3–5 use the original `runs/` paths.
+`C2_MagFieldPred/models/`.
+
+Chapter 3 reads prepared maps, reference data and saved predictions from
+`C3_PerfMapPred/dataset/`. The two summary files in `C3_PerfMapPred/metrics/`
+are included in the repository. This download supports the notebook examples.
+Retraining requires the original training inputs. Chapters 4 and 5 use the
+original `runs/` paths.
 The downloader supplies external files only. It does not install the
 chapter notebooks, run FEMM, or train models.

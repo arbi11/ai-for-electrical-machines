@@ -77,4 +77,5 @@ _build/
 /.book-download-*/
 /C2_MagFieldPred/dataset/
 /C2_MagFieldPred/models/
+/C3_PerfMapPred/dataset/
 /runs/
