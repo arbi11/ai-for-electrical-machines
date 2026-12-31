@@ -39,6 +39,15 @@ project:
     - file: C3_PerfMapPred/05_transfer_learning.ipynb
     - file: C3_PerfMapPred/07_results.ipynb
     - file: C3_PerfMapPred/08_advanced_applications.ipynb
+  - title: Sequence-Based Topology Optimization
+    children:
+    - file: C4_SeqTO/01_introduction.ipynb
+    - file: C4_SeqTO/02_literature_survey.ipynb
+    - file: C4_SeqTO/03_mdp_and_q_learning.ipynb
+    - file: C4_SeqTO/04_seqTO_environment.ipynb
+    - file: C4_SeqTO/05_genetic_algorithms.ipynb
+    - file: C4_SeqTO/06_mdp_implementation.ipynb
+    - file: C4_SeqTO/07_results_and_future_directions.ipynb
   exports:
   - id: book-typst
     format: typst

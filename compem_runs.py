@@ -190,12 +190,10 @@ class Run:
     def input(self, path, role=None):
         """Record an input by path, size and SHA-256 (the file is not copied)."""
         p = Path(path).resolve()
-        # Section 2.7 reads and logs the prepared grid. The raw motor solve is
-        # only provenance, so readers using the grid need not download it too.
-        if (self.section == "2.7" and p == _C2 / "dataset/motor_cnn_dataset.pkl"
-                and not p.exists() and all((p.parent / "motor_grid_r256" / name).is_file()
-                                          for name in ("B.npy", "J.npy", "mask.npy", "samples.json"))):
-            self.log("Using the prepared motor grid without the raw simulation archive.")
+        # The notebooks read the prepared grids. FEMM's raw solutions are only
+        # provenance there, so readers need not download them too.
+        if not p.exists() and p in (_C2 / "dataset/motor24_fields", _C2 / "dataset/transformer_fields"):
+            self.log(f"Using the prepared grid without the raw solutions of {p.name}.")
             return None
         if p.is_dir():
             files = sorted(f for f in p.rglob("*") if f.is_file())
@@ -298,17 +296,22 @@ class Pinned:
 
     def __init__(self, path):
         self.path = Path(path)
-        # The two published MC training runs share the reader's models directory.
+        # The published training runs share the reader's models directory.
         # Keep any existing historical run in preference to the release copy.
         if self.path == _C2_MODELS or (not self.path.exists() and self.path in (
             RUNS / "C2/2.7/2026-11-08_081325_rerun",
-            RUNS / "C2/2.7/2026-11-14_014939_motor",
+            RUNS / "C2/2.6/2026-12-30_141859_motor",
+            RUNS / "C2/2.6/2026-12-30_150405_transformer",
         )):
             if not _C2_MODELS.is_dir():
                 raise FileNotFoundError("From the book root run: uv run scripts/download.py --chapter 2 --download")
+            # Start and end of a training, for the notebooks that quote its duration.
+            times = _C2 / "metrics" / f"{self.path.name}.json"
             self.path = _C2_MODELS
             self.run_id = "C2 published models"
             self.manifest, self.metrics = {}, {}
+            if times.is_file():
+                self.manifest = json.loads(times.read_text(encoding="utf-8"))
             return
         self.run_id = self.path.name
         self.manifest = json.loads((self.path / "manifest.json").read_text())
@@ -381,6 +384,40 @@ class _Chapter3Inputs(Pinned):
         return path
 
 
+class _Chapter4Inputs(Pinned):
+    """Read Chapter 4's stored results and published metrics without a research run directory.
+
+    Sections 4.6 and 4.7 are the runs that notebooks 05 and 06 pin (cr.use("4.6"), cr.use("4.7")); their files are
+    the stored results that scripts/download.py --chapter 4 installs under C4_SeqTO/dataset/.
+    """
+
+    def __init__(self, section):
+        self.section = section
+        self.path = ROOT / "C4_SeqTO"
+        self.run_id = f"Chapter 4 published inputs ({section})"
+        self.manifest, self.metrics = {}, {}
+        metrics = self.path / "metrics" / {"4.6": "c45_synrm_femm.json", "4.7": "c46_synrm_femm.json"}[section]
+        if metrics.is_file():
+            self.metrics = json.loads(metrics.read_text(encoding="utf-8"))
+
+    def file(self, name):
+        # Use the same filenames, sizes and checksums as the downloader.
+        from scripts.download import CHAPTERS, matches, target
+
+        local = f"C4_SeqTO/dataset/{name}"
+        asset = next((a for a in CHAPTERS[4] if a.local == local), None)
+        if asset is None:
+            raise FileNotFoundError(f"Unknown Chapter 4 input: {name}")
+        path = target(asset)
+        if not path.is_file():
+            raise FileNotFoundError(
+                f"Missing {local}. From the book root run: uv run scripts/download.py --chapter 4 --download"
+            )
+        if not matches(path, asset.size, asset.sha256):
+            raise ValueError(f"{local} differs from the verified Chapter 4 results.")
+        return path
+
+
 def use(section, chapter=None, root=None):
     """The run pinned for a section (runs/<chapter>/<section>/current.json)."""
     d = _section_dir(section, chapter, root)
@@ -390,6 +427,8 @@ def use(section, chapter=None, root=None):
             return Pinned(_C2_MODELS)
         if d.parent == RUNS / "C3" and d.name in {"3.2", "3.3", "3.4", "3.5", "3.6"}:
             return _Chapter3Inputs(d.name)
+        if d.parent == RUNS / "C4" and d.name in {"4.6", "4.7"}:
+            return _Chapter4Inputs(d.name)
         raise FileNotFoundError(f"no run pinned for section {section} ({cur})")
     return Pinned(d / json.loads(cur.read_text())["run_id"])
 

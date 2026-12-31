@@ -78,4 +78,11 @@ _build/
 /C2_MagFieldPred/dataset/
 /C2_MagFieldPred/models/
 /C3_PerfMapPred/dataset/
+/C4_SeqTO/dataset/
+/C4_SeqTO/designs/
+/C4_SeqTO/_tmp_solve.fem
 /runs/
+
+# Chapter 4 simulation summaries
+/C4_SeqTO/metrics/c45_synrm_femm.json
+/C4_SeqTO/metrics/c46_synrm_femm.json

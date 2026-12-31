@@ -36,3 +36,13 @@ title: Artificial Intelligence for Electrical Machines
 7. [Transfer learning](C3_PerfMapPred/05_transfer_learning.ipynb)
 8. [Results](C3_PerfMapPred/07_results.ipynb)
 9. [Applications and conclusions](C3_PerfMapPred/08_advanced_applications.ipynb)
+
+**Chapter 4 · Sequence-Based Topology Optimization**
+
+1. [Introduction](C4_SeqTO/01_introduction.ipynb)
+2. [Literature survey](C4_SeqTO/02_literature_survey.ipynb)
+3. [MDP framework and Q-learning](C4_SeqTO/03_mdp_and_q_learning.ipynb)
+4. [The C-core environment](C4_SeqTO/04_seqTO_environment.ipynb)
+5. [Genetic algorithms](C4_SeqTO/05_genetic_algorithms.ipynb)
+6. [Q-learning](C4_SeqTO/06_mdp_implementation.ipynb)
+7. [Results and future directions](C4_SeqTO/07_results_and_future_directions.ipynb)

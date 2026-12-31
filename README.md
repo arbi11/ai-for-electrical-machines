@@ -107,9 +107,17 @@ offline. It counts shared files once in the total and skips verified local
 files. Transfer size includes compressed archives. Only the listed book
 files are installed.
 
-The current snapshots are private. Your Hugging Face account needs read
-access to `rb1189/compem-book-artifacts` and, for Chapter 2, also
-`rb1189/research_extender-artifacts`. Sign in locally with a read token.
+The datasets are private. Your Hugging Face account needs read access
+to the datasets used by your chapter.
+
+| Chapter | Hugging Face datasets |
+|---|---|
+| 2 | `rb1189/compem-book-artifacts`, `rb1189/research_extender-artifacts` |
+| 3 | `rb1189/compem-book-artifacts` |
+| 4 | `rb1189/ai-for-electrical-machines-data` |
+| 5 | `rb1189/compem-book-artifacts`, `rb1189/ai-for-electrical-machines-data` |
+
+Sign in locally with a read token.
 
 ```bash
 uvx --from huggingface_hub hf auth login
@@ -128,7 +136,14 @@ Chapter 1 needs no external files. Chapter 2 uses prepared inputs under
 Chapter 3 reads prepared maps, reference data and saved predictions from
 `C3_PerfMapPred/dataset/`. The two summary files in `C3_PerfMapPred/metrics/`
 are included in the repository. This download supports the notebook examples.
-Retraining requires the original training inputs. Chapters 4 and 5 use the
+Retraining requires the original training inputs.
+
+Chapter 4 downloads 11 individual files (73,045 bytes in total) into
+`C4_SeqTO/dataset/`. The downloader fetches only missing files. The notebooks
+use saved genetic algorithm and Q-learning results and do not launch FEMM.
+
+Chapter 5 shares the Chapter 4 C-core GA mask. Its own files still use the
 original `runs/` paths.
+
 The downloader supplies external files only. It does not install the
 chapter notebooks, run FEMM, or train models.
